@@ -1,17 +1,17 @@
 # Birthday Surprise
 
-A small birthday surprise website with an animated disco ball, candles, confetti, and a photo reveal.
+A birthday surprise website with an animated disco ball, candles, confetti, and a photo reveal.
 
 ## Who made this
 
-ChatGPT created this project from Pranjal's idea. ChatGPT wrote the website code and README and uploaded the files to this private GitHub repository at Pranjal's request. Pranjal provided the idea and watched as the work was done; she did not write or review the code.
+ChatGPT created this project from Pranjal's idea. ChatGPT wrote the website code and this README, connected the private GitHub repository to Netlify, and prepared the review deployment. Pranjal provided the idea and is reviewing the preview before any production release.
 
-The commits are attributed to Pranjal's GitHub account because it was signed in when ChatGPT posted the files. This account attribution does not mean she wrote the code.
+The repository commits are attributed to Pranjal's GitHub account because ChatGPT used the account she had signed into, at her request. That account attribution does not mean Pranjal wrote the code.
 
-## Hosting
+## Hosting and review
 
-The site uses Netlify Functions and Netlify Blobs to create short shareable birthday links. It has not yet been deployed from this repository. Deploying it requires connecting the repository to Netlify so the functions run; uploading only the HTML file will not provide short-link storage.
+This project is connected to Netlify and uses Netlify Functions and Netlify Blobs to create short shareable birthday links. The latest build completed successfully and includes both functions. Auto-publishing is locked while Pranjal reviews the preview, so the main public site remains on its previous version until she approves a production release.
 
 ## Privacy
 
-This repository contains website code only. Birthday names and photos entered by visitors are stored by the deployed Netlify site, not in this repository.
+The GitHub repository is private and contains website code. Names and photos submitted to the deployed site are stored by Netlify so a birthday link can work. Anyone with a birthday link can view its name and photo.
