@@ -31,7 +31,6 @@
 <p class="hint" id="hint" hidden>Tap each candle to make a wish ✨</p>
 <div class="portrait-burst" id="portrait"><div class="photo-frame" id="photoFrame"></div></div>
 <section class="message" id="message" aria-live="polite"><h2 id="birthdayHeading">Happy Birthday!</h2><p>May your year be sprinkled with joy, filled with lovely surprises, and every bit as wonderful as you are. Here's to your brightest year yet! 💖</p></section>
-<div class="toolbar"><button id="makeAnother" type="button">Make another birthday surprise</button></div>
 <div class="footer">Made with a little extra love<br><span id="senderCredit">Made with love by you ♡</span></div>
 </main>
 <script>
@@ -48,7 +47,6 @@ function launchConfetti(){const colors=['#e88d9f','#f4c875','#a98bb1','#8fc8b4',
 function finishBirthday(){ $('hint').textContent='Your wish is on its way…';$('discoBall').classList.add('burst');$('portrait').classList.add('show');$('birthdayHeading').textContent='Happy Birthday, '+birthdayData.name+'!';$('message').classList.add('show');launchConfetti();setTimeout(()=>$('portrait').scrollIntoView({behavior:'smooth',block:'center'}),150)}
 async function loadRecipient(){const raw=location.hash.startsWith('#bday=')?location.hash.slice(6):'';card.classList.add('recipient');$('creator').hidden=true;$('scene').hidden=true;$('hint').hidden=true;$('portrait').hidden=true;$('message').hidden=true;if(!/^[0-9a-f-]{36}$/i.test(raw)){showLinkError('This birthday link is incomplete or outdated. Ask the sender to create a fresh one.');return} $('title').textContent='Opening your surprise…';$('subtitle').textContent='Getting the birthday cake ready.';try{const response=await fetch('/.netlify/functions/get-birthday?id='+encodeURIComponent(raw));const data=await response.json();if(!response.ok)throw new Error(data.error||'This birthday surprise could not be found.');birthdayData=data;$('title').textContent='A surprise for you';$('subtitle').textContent='Make a wish, then tap each candle to see your birthday surprise.';$('scene').hidden=false;$('hint').hidden=false;$('portrait').hidden=false;$('message').hidden=false;$('senderCredit').textContent='Made with love by '+(data.sender||'someone special')+' ♡';$('photoFrame').innerHTML='';const img=document.createElement('img');img.src=data.photo;img.alt='A birthday photo for '+data.name;$('photoFrame').appendChild(img);makeCandles()}catch(error){showLinkError(error.message||'This birthday surprise could not be opened. Ask the sender for a fresh link.')}}
 function showLinkError(text){$('title').textContent='This birthday link didn’t open';$('subtitle').textContent='';$('linkError').textContent=text;$('linkError').hidden=false}
-$('makeAnother').addEventListener('click',()=>{location.hash='';location.reload()});
 if(location.hash.startsWith('#bday='))loadRecipient();else{$('scene').hidden=true;$('hint').hidden=true;$('portrait').hidden=true;$('message').hidden=true}
 </script></body>
 </html>
