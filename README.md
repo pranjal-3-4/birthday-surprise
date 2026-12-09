@@ -6,9 +6,7 @@ NOTE: i thought of this for a friend's bday and wanted something like this to ex
 
 ## Who made this
 
-ChatGPT created this project from Pranjal's idea. ChatGPT wrote the website code and this README, connected the private GitHub repository to Netlify, and prepared the review deployment. Pranjal provided the idea and is reviewing the preview before any production release.
-
-The repository commits are attributed to Pranjal's GitHub account because ChatGPT used the account she had signed into, at her request. That account attribution does not mean Pranjal wrote the code.
+ChatGPT created this project from Pranjal's idea. ChatGPT wrote the website code and this README, and prepared the review deployment. Pranjal provided the idea and is reviewing the preview before any production release.
 
 ## Hosting and review
 
